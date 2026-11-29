@@ -16,10 +16,14 @@ const INITIAL_REGION: Region = {
     longitudeDelta: 0.02,
 };
 
+// Main screen: a full-screen map of the OU campus with four markers,
+// a Focus button in the header, and the user's location.
 export default function Home() {
 
+    // Reference to the map, so we can move it from code (used by the Focus button)
     const mapRef = useRef<MapView>(null);
 
+    // References to each marker by id, so we can open a marker's popup from code
     const markerRefs = useRef<Record<string, MapMarker | null>>({});
 
     // true once the user allows location access
@@ -34,6 +38,7 @@ export default function Home() {
         askPermission();
     }, []);
 
+    // Runs when the Focus button is tapped: flies the map to a fixed place (the stadium)
     const focusMap = () => {
         // The fixed place: Gaylord Family Oklahoma Memorial Stadium on the OU campus
         const OUStadium = {
@@ -67,8 +72,8 @@ export default function Home() {
                 style={StyleSheet.absoluteFill}   // map fills the whole screen under the header
                 provider={PROVIDER_GOOGLE}        // use Google Maps (matches the design)
                 initialRegion={INITIAL_REGION}    // start over the OU campus
-                showsUserLocation={hasLocationPermission}      //blue dot at your position
-                showsMyLocationButton={hasLocationPermission}  //round button, bottom right
+                showsUserLocation={hasLocationPermission}      // blue dot at your position
+                showsMyLocationButton={hasLocationPermission}  // round button, bottom right
             >
                 {markers.map((marker) => (
                     <Marker

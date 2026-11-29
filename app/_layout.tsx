@@ -5,8 +5,8 @@ import { Stack } from 'expo-router';
 export default function RootLayout() {
   return (
     <Stack>
-      {/* "index" refers to the file app/index.tsx (we create it in Step 3).
-          title sets the text in the header; headerTitleAlign centers it like in the design. */}
+      {/* "index" is the main screen (app/index.tsx).
+          title sets the text in the header; headerTitleAlign centers it.*/}
       <Stack.Screen
         name="index"
         options={{ title: 'Home', headerTitleAlign: 'center' }}
